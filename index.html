@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUPER BRAIN AI</title>
+
+<style>
+:root {
+--bg:#080b18;
+--panel:#11172a;
+--card:#171f36;
+--text:#f4f5ff;
+--muted:#9ca8c5;
+--purple:#895cff;
+--blue:#287dff;
+--border:#29334d;
+}
+
+body.light {
+--bg:#f1f4fc;
+--panel:#fff;
+--card:#e9edfa;
+--text:#17213b;
+--muted:#62708e;
+--border:#dce2f0;
+}
+
+* {
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body {
+background:var(--bg);
+color:var(--text);
+transition:.3s;
+}
+
+button {cursor:pointer;}
+
+.app {
+display:flex;
+min-height:100vh;
+}
+
+.sidebar {
+width:245px;
+flex-shrink:0;
+background:var(--panel);
+padding:22px;
+border-right:1px solid var(--border);
+}
+
+.logo {
+color:var(--purple);
+font-size:23px;
+font-weight:bold;
+margin-bottom:35px;
+}
+
+.menu button {
+display:block;
+width:100%;
+padding:14px;
+margin:7px 0;
+border:0;
+border-radius:10px;
+text-align:left;
+background:transparent;
+color:var(--text);
+font-size:15px;
+}
+
+.menu button:hover,
+.menu button.active {
+background:var(--purple);
+color:white;
+}
+
+.main {
+flex:1;
+padding:25px;
+min-width:0;
+}
+
+.topbar {
+display:flex;
+justify-content:space-between;
+align-items:flex-start;
+gap:15px;
+flex-wrap:wrap;
+margin-bottom:30px;
+}
+
+.brand {
+text-align:center;
+flex:1;
+}
+
+.brand-title {
+font-size:34px;
+font-weight:900;
+letter-spacing:5px;
+margin-top:15px;
+background:linear-gradient(90deg,#00eaff,#a78bfa,#fff);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+}
+
+.hello {
+font-size:25px;
+font-weight:bold;
+margin-top:18px;
+color:var(--text);
+}
+
+.rating-area {
+margin-top:12px;
+}
+
+.rating-area p {
+color:var(--muted);
+font-size:14px;
+margin-bottom:7px;
+}
+
+.stars {
+display:flex;
+justify-content:center;
+gap:8px;
+}
+
+.stars button {
+background:none;
+border:0;
+color:#777;
+font-size:35px;
+padding:0;
+}
+
+.stars button.selected {
+color:#ffc928;
+}
+
+.rating-message {
+font-size:13px;
+color:#00cfff;
+margin-top:7px;
+min-height:18px;
+}
+
+.credit {
+text-align:right;
+color:var(--muted);
+font-size:14px;
+margin-top:20px;
+}
+
+.credit strong {
+color:#00cfff;
+}
+
+.btn {
+border:0;
+padding:11px 17px;
+border-radius:9px;
+background:linear-gradient(120deg,var(--purple),var(--blue));
+color:white;
+margin:4px;
+}
+
+.secondary {
+background:var(--card);
+color:var(--text);
+border:1px solid var(--border);
+}
+
+.page {display:none;}
+.page.active {display:block;}
+
+.hero {
+padding:35px;
+border-radius:18px;
+background:linear-gradient(120deg,#5424bb,#1766ce);
+margin-bottom:25px;
+}
+
+.hero h1 {
+font-size:32px;
+margin-bottom:12px;
+}
+
+.grid {
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+gap:17px;
+margin-top:20px;
+}
+
+.card {
+background:var(--card);
+padding:22px;
+border-radius:14px;
+border:1px solid var(--border);
+margin-bottom:15px;
+}
+
+.card h3 {margin-bottom:12px;}
+
+.stat {
+font-size:28px;
+color:var(--purple);
+font-weight:bold;
+}
+
+input,textarea {
+width:100%;
+padding:14px;
+margin:9px 0;
+border:1px solid var(--border);
+border-radius:9px;
+background:var(--panel);
+color:var(--text);
+outline:none;
+}
+
+textarea {
+min-height:110px;
+resize:vertical;
+}
+
+.chatbox {
+height:300px;
+overflow:auto;
+padding:15px;
+background:var(--panel);
+border-radius:12px;
+margin:15px 0;
+}
+
+.message {
+padding:12px;
+border-radius:10px;
+background:var(--card);
+margin:10px 0;
+line-height:1.5;
+overflow-wrap:anywhere;
+}
+
+.user {border-left:3px solid var(--blue);}
+.bot {border-left:3px solid var(--purple);}
+
+.muted {
+color:var(--muted);
+line-height:1.6;
+}
+
+.item {
+padding:15px;
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:9px;
+margin:8px 0;
+overflow-wrap:anywhere;
+}
+
+footer {
+color:var(--muted);
+text-align:center;
+padding:25px;
+margin-top:30px;
+border-top:1px solid var(--border);
+}
+
+.footer-credit {
+color:#00cfff;
+margin-top:8px;
+font-weight:bold;
+}
+
+@media(max-width:700px) {
+.app {display:block;}
+.sidebar {width:100%;padding:12px;}
+.logo {margin-bottom:10px;}
+.menu {
+display:flex;
+overflow-x:auto;
+gap:5px;
+}
+.menu button {
+white-space:nowrap;
+width:auto;
+padding:11px;
+}
+.main {padding:15px;}
+.hero {padding:24px;}
+.hero h1 {font-size:25px;}
+.brand-title {font-size:27px;}
+.credit {font-size:12px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<aside class="sidebar">
+<div class="logo">🧠 SUPER BRAIN</div>
+
+<div class="menu">
+<button class="active" onclick="openPage('home',this)">🏠 Home</button>
+<button onclick="openPage('chat',this)">💬 AI Chat</button>
+<button onclick="openPage('library',this)">📚 Knowledge Library</button>
+<button onclick="openPage('search',this)">🔍 Smart Search</button>
+<button onclick="openPage('profile',this)">👤 User Profile</button>
+<button onclick="openPage('dashboard',this)">📊 Dashboard</button>
+<button onclick="openPage('security',this)">🔐 Security</button>
+<button onclick="openPage('settings',this)">⚙️ Settings</button>
+<button onclick="openPage('future',this)">🤖 Future AI</button>
+</div>
+</aside>
+
+<main class="main">
+
+<div class="topbar">
+
+<div class="brand">
+<div class="brand-title">SUPER BRAIN AI</div>
+
+<div class="hello">Hello! 👋</div>
+
+<div class="rating-area">
+<p>Rate Your Experience</p>
+
+<div class="stars" id="ratingStars">
+<button type="button" data-rating="1">★</button>
+<button type="button" data-rating="2">★</button>
+<button type="button" data-rating="3">★</button>
+<button type="button" data-rating="4">★</button>
+<button type="button" data-rating="5">★</button>
+</div>
+
+<div class="rating-message" id="ratingMessage">
+Select your rating
+</div>
+</div>
+</div>
+
+<div class="credit">
+Created with care<br>
+<strong>By Saurav Yadav</strong>
+<br>
+<button class="btn" onclick="toggleTheme()">🌙 Theme</button>
+</div>
+
+</div>
+
+<!-- HOME -->
+<section id="home" class="page active">
+
+<div class="hero">
+<h1>Welcome to Super Brain 🧠</h1>
+<p>Your Personal Knowledge & Intelligence Platform.</p>
+<br>
+<button class="btn" onclick="quickOpen('chat')">Start Chat</button>
+<button class="btn" onclick="quickOpen('library')">Explore Library</button>
+</div>
+
+<h2>Core Features</h2>
+
+<div class="grid">
+<div class="card"><h3>💬 Smart Chat</h3><p>AI-style conversation interface.</p></div>
+<div class="card"><h3>📚 Knowledge</h3><p>Save and manage your knowledge.</p></div>
+<div class="card"><h3>🔍 Search</h3><p>Find your saved information.</p></div>
+<div class="card"><h3>🔐 Security</h3><p>Learn about account safety.</p></div>
+</div>
+
+</section>
+
+<!-- CHAT -->
+<section id="chat" class="page">
+
+<h2>💬 Super Brain Chat</h2>
+
+<div id="chatbox" class="chatbox">
+<div class="message bot">
+Hello! Welcome to Super Brain Demo. How can I help you?
+</div>
+</div>
+
+<input id="chatInput" placeholder="Ask something..."
+onkeydown="if(event.key==='Enter')sendMessage()">
+
+<button class="btn" onclick="sendMessage()">Send Message</button>
+<button class="btn secondary" onclick="clearChat()">Clear Chat</button>
+
+<p class="muted">Demo Mode: Real AI API is not connected.</p>
+
+</section>
+
+<!-- LIBRARY -->
+<section id="library" class="page">
+
+<h2>📚 Knowledge Library</h2>
+
+<div class="card">
+<input id="noteTitle" placeholder="Knowledge Title">
+<textarea id="noteText" placeholder="Write your knowledge..."></textarea>
+<button class="btn" onclick="saveNote()">Save Knowledge</button>
+</div>
+
+<div id="notes"></div>
+
+</section>
+
+<!-- SEARCH -->
+<section id="search" class="page">
+
+<h2>🔍 Smart Search</h2>
+<input id="searchInput" placeholder="Search your saved knowledge..." oninput="searchNotes()">
+<div id="searchResults"></div>
+
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="page">
+
+<h2>👤 User Profile</h2>
+
+<div class="card">
+<input id="username" placeholder="Your Name">
+<input id="useremail" type="email" placeholder="Your Email">
+<button class="btn" onclick="saveProfile()">Save Profile</button>
+<p id="profileStatus" class="muted"></p>
+</div>
+
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="page">
+
+<h2>📊 Dashboard</h2>
+
+<div class="grid">
+<div class="card"><h3>Knowledge Notes</h3><p class="stat" id="noteCount">0</p></div>
+<div class="card"><h3>Chat Messages</h3><p class="stat" id="chatCount">0</p></div>
+<div class="card"><h3>Your Rating</h3><p class="stat" id="dashboardRating">Not rated</p></div>
+<div class="card"><h3>Platform</h3><p class="stat">Demo</p></div>
+</div>
+
+</section>
+
+<!-- SECURITY -->
+<section id="security" class="page">
+
+<h2>🔐 Security Center</h2>
+
+<div class="card">
+<h3>Security Guidelines</h3>
+<p>✓ Use strong passwords.</p>
+<p>✓ Never share API keys.</p>
+<p>✓ Use HTTPS for production.</p>
+<p>✓ Enable secure authentication.</p>
+<p>✓ Validate server-side inputs.</p>
+<p>✓ Protect private user data.</p>
+</div>
+
+<div class="card">
+<h3>Security Status</h3>
+<p>Demo environment – No production authentication configured.</p>
+</div>
+
+</section>
+
+<!-- SETTINGS -->
+<section id="settings" class="page">
+
+<h2>⚙️ Settings</h2>
+
+<div class="card">
+<h3>Appearance</h3>
+<button class="btn" onclick="toggleTheme()">Switch Theme</button>
+</div>
+
+<div class="card">
+<h3>Data</h3>
+<button class="btn" onclick="exportData()">Export My Data</button>
+<button class="btn" onclick="clearData()">Clear Demo Data</button>
+</div>
+
+</section>
+
+<!-- FUTURE AI -->
+<section id="future" class="page">
+
+<h2>🤖 Future AI Integration</h2>
+
+<div class="card">
+<h3>AI Integration Center</h3>
+<p>Real AI API integration is planned for a future version.</p>
+<p class="muted">This demo does not provide real AI intelligence.</p>
+</div>
+
+<div class="card">
+<h3>Planned Features</h3>
+<p>• Intelligent AI Conversations</p>
+<p>• Contextual Memory</p>
+<p>• Coding Assistant</p>
+<p>• Knowledge Analysis</p>
+<p>• Multilingual AI</p>
+</div>
+
+</section>
+
+<footer>
+© 2026 SUPER BRAIN AI. All Rights Reserved.
+<div class="footer-credit">Designed by Saurav Yadav</div>
+</footer>
+
+</main>
+</div>
+
+<script>
+
+// NAVIGATION
+function openPage(id,btn) {
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('active'));
+if(btn) btn.classList.add('active');
+refreshDashboard();
+}
+
+function quickOpen(id) {
+let btn=[...document.querySelectorAll('.menu button')]
+.find(b=>b.getAttribute('onclick').includes("'"+id+"'"));
+openPage(id,btn);
+}
+
+// THEME
+function toggleTheme() {
+document.body.classList.toggle('light');
+localStorage.setItem('sbTheme',
+document.body.classList.contains('light')?'light':'dark');
+}
+
+if(localStorage.getItem('sbTheme')==='light') {
+document.body.classList.add('light');
+}
+
+// CHAT
+let chatCount=0;
+
+function sendMessage() {
+let input=document.getElementById('chatInput');
+let text=input.value.trim();
+if(!text) return;
+
+addMessage(text,'user');
+
+let response='This is Super Brain Demo. Real AI is not connected yet. Your message has been received by the demo interface.';
+
+setTimeout(()=>addMessage(response,'bot'),400);
+input.value='';
+}
+
+function addMessage(text,type) {
+let box=document.getElementById('chatbox');
+let msg=document.createElement('div');
+msg.className='message '+type;
+msg.textContent=text;
+box.appendChild(msg);
+box.scrollTop=box.scrollHeight;
+chatCount++;
+refreshDashboard();
+}
+
+function clearChat() {
+if(!confirm('Clear all chat messages?')) return;
+document.getElementById('chatbox').innerHTML=
+'<div class="message bot">Hello! Welcome to Super Brain Demo. How can I help you?</div>';
+chatCount=0;
+refreshDashboard();
+}
+
+// KNOWLEDGE LIBRARY
+function getNotes() {
+try {
+return JSON.parse(localStorage.getItem('sbNotes')||'[]');
+} catch(error) {
+return [];
+}
+}
+
+function saveNote() {
+let title=document.getElementById('noteTitle').value.trim();
+let text=document.getElementById('noteText').value.trim();
+
+if(!title||!text) {
+alert('Enter title and knowledge.');
+return;
+}
+
+let notes=getNotes();
+notes.push({
+id:Date.now(),
+title:title,
+text:text,
+date:new Date().toLocaleDateString()
+});
+
+localStorage.setItem('sbNotes',JSON.stringify(notes));
+document.getElementById('noteTitle').value='';
+document.getElementById('noteText').value='';
+renderNotes();
+alert('Knowledge saved successfully!');
+}
+
+function renderNotes() {
+let notes=getNotes();
+let container=document.getElementById('notes');
+container.replaceChildren();
+
+notes.forEach(note=>{
+let card=document.createElement('div');
+card.className='item';
+
+let heading=document.createElement('h3');
+heading.textContent=note.title;
+
+let paragraph=document.createElement('p');
+paragraph.textContent=note.text;
+
+let remove=document.createElement('button');
+remove.className='btn';
+remove.textContent='Delete';
+remove.onclick=()=>deleteNote(note.id);
+
+card.append(heading,paragraph,remove);
+container.appendChild(card);
+});
+
+refreshDashboard();
+}
+
+function deleteNote(id) {
+let notes=getNotes().filter(n=>n.id!==id);
+localStorage.setItem('sbNotes',JSON.stringify(notes));
+renderNotes();
+}
+
+// SEARCH
+function searchNotes() {
+let query=document.getElementById('searchInput').value.toLowerCase();
+
+let results=getNotes().filter(n=>
+n.title.toLowerCase().includes(query)||
+n.text.toLowerCase().includes(query)
+);
+
+let container=document.getElementById('searchResults');
+container.replaceChildren();
+
+if(results.length===0) {
+container.textContent='No matching knowledge found.';
+return;
+}
+
+results.forEach(n=>{
+let item=document.createElement('div');
+item.className='item';
+item.textContent=n.title+' - '+n.text;
+container.appendChild(item);
+});
+}
+
+// PROFILE
+function saveProfile() {
+let name=document.getElementById('username').value.trim();
+let email=document.getElementById('useremail').value.trim();
+
+if(!name||!email) {
+alert('Please enter your name and email.');
+return;
+}
+
+localStorage.setItem('sbProfile',JSON.stringify({name,email}));
+document.getElementById('profileStatus').textContent='Profile saved successfully!';
+}
+
+function loadProfile() {
+try {
+let profile=JSON.parse(localStorage.getItem('sbProfile')||'null');
+if(profile) {
+document.getElementById('username').value=profile.name||'';
+document.getElementById('useremail').value=profile.email||'';
+}
+} catch(error) {}
+}
+
+// STAR RATING
+const ratingButtons=document.querySelectorAll('#ratingStars button');
+const ratingMessage=document.getElementById('ratingMessage');
+
+function updateRating(rating) {
+ratingButtons.forEach(button=>{
+button.classList.toggle('selected',Number(button.dataset.rating)<=rating);
+});
+ratingMessage.textContent='Thank you! Your rating: '+rating+'/5 stars.';
+document.getElementById('dashboardRating').textContent=rating+'/5 ⭐';
+}
+
+ratingButtons.forEach(button=>{
+button.addEventListener('click',()=>{
+let rating=Number(button.dataset.rating);
+localStorage.setItem('sbRating',rating);
+updateRating(rating);
+});
+});
+
+let savedRating=Number(localStorage.getItem('sbRating'));
+if(savedRating>=1&&savedRating<=5) updateRating(savedRating);
+
+// DASHBOARD
+function refreshDashboard() {
+document.getElementById('noteCount').textContent=getNotes().length;
+document.getElementById('chatCount').textContent=chatCount;
+
+let rating=localStorage.getItem('sbRating');
+document.getElementById('dashboardRating').textContent=
+rating?rating+'/5 ⭐':'Not rated';
+}
+
+// EXPORT
+function exportData() {
+let data={
+notes:getNotes(),
+profile:localStorage.getItem('sbProfile'),
+rating:localStorage.getItem('sbRating'),
+theme:localStorage.getItem('sbTheme')
+};
+
+let file=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+let link=document.createElement('a');
+let url=URL.createObjectURL(file);
+link.href=url;
+link.download='super-brain-backup.json';
+link.click();
+URL.revokeObjectURL(url);
+}
+
+// CLEAR DATA
+function clearData() {
+if(!confirm('Delete all Super Brain demo data?')) return;
+
+localStorage.removeItem('sbNotes');
+localStorage.removeItem('sbProfile');
+localStorage.removeItem('sbRating');
+
+document.getElementById('username').value='';
+document.getElementById('useremail').value='';
+document.getElementById('profileStatus').textContent='';
+
+ratingButtons.forEach(button=>button.classList.remove('selected'));
+ratingMessage.textContent='Select your rating';
+
+renderNotes();
+}
+
+// STARTUP
+renderNotes();
+loadProfile();
+refreshDashboard();
+
+</script>
+
+</body>
+  </html>
